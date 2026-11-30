@@ -1,134 +1,108 @@
 // All copy lives here. Anything in [square brackets] is a placeholder for you to fill in.
+// A link that still contains "[" renders as plain text instead of a dead link.
 
-export type ArtKey = 'gst' | 'scanner' | 'kiosk' | 'membership' | 'web';
-export type IconKey = 'interfaces' | 'services' | 'systems' | 'shipping';
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  summary: string;
+  points: string[];
+}
 
 export interface Project {
   id: string;
-  title: string;
-  tag: string;
-  summary: string;
-  role: string;
-  stack: string;
-  outcome: string;
-  art: ArtKey;
+  name: string;
+  blurb: string;
+  stack: string[];
+  live: string;
+  repo: string;
 }
 
-export interface ApproachPanel {
+export interface SkillGroup {
   id: string;
   title: string;
-  body: string;
-  icon: IconKey;
+  items: string[];
 }
 
 export const profile = {
   name: 'Gautam',
-  title: 'Software Engineer, Full-stack',
+  title: 'Software Engineer',
   location: 'Hyderabad IN',
   timeZone: 'Asia/Kolkata',
   coordinates: '17.385° N, 78.487° E',
-  employer: 'Venue Services Tech, Cosm',
-  stack: 'TypeScript, Rust, C++',
-  mode: 'Front to back, end to end',
-  lead: 'I build software for places people actually walk into — ticket scanners, kiosks, staff tools, and the site that sells the seat.',
+  lead: 'Full-stack engineer who likes the whole stack — from React interfaces to Rust services and the distributed systems in between.',
+  facts: [
+    { label: 'Focus', value: 'Full-stack, systems' },
+    { label: 'Languages', value: 'Rust, TypeScript, C++' },
+    { label: 'Experience', value: '~3 years' },
+  ],
   // TODO: replace with your real address and links.
   email: 'your@email.com',
   links: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'GitHub', href: 'https://github.com/gjha133' },
+    { label: 'LinkedIn', href: '[https://www.linkedin.com/in/your-handle]' },
     { label: 'Résumé', href: '/resume.pdf' },
   ],
 } as const;
 
-export const skills = [
-  'Full-stack',
-  'TypeScript',
+export const marquee = [
   'Rust',
+  'TypeScript',
+  'JavaScript',
+  'React',
   'C++',
-  'Venue systems',
-  'Monorepos',
+  'System design',
+  'Distributed systems',
+  'LLD',
 ] as const;
+
+// Newest first. Add more objects to add more rows.
+export const experience: ExperienceItem[] = [
+  {
+    id: 'current',
+    role: 'Software Engineer',
+    company: 'Cosm',
+    period: '[2023] — Now',
+    location: 'Remote · Hyderabad',
+    summary:
+      'Full-stack engineer shipping web, mobile and on-site products from a shared TypeScript monorepo.',
+    points: [
+      '[What you built or owned — one line, ideally with a result]',
+      '[A second highlight: performance, reliability or scale]',
+      '[Something you led, mentored or improved for the team]',
+    ],
+  },
+];
 
 export const projects: Project[] = [
   {
-    id: 'gst',
-    title: 'Guest Services Tool',
-    tag: 'Internal tool',
-    summary:
-      'The console venue staff use to find a guest, sort out a booking and get them through the door.',
-    role: 'Full-stack',
-    stack: 'TypeScript, [add the rest]',
-    outcome: '[A result you can stand behind]',
-    art: 'gst',
+    id: 'one',
+    name: '[Project one]',
+    blurb: '[One sentence: what it does and who it is for.]',
+    stack: ['Rust', '[add]'],
+    live: '[https://your-live-link]',
+    repo: '[https://github.com/gjha133/repo]',
   },
   {
-    id: 'scanner',
-    title: 'Scanner App',
-    tag: 'Mobile · Entry',
-    summary:
-      'Ticket scanning at the gates — a fast read, a clear yes or no, and an answer for the edge cases that show up at doors-open.',
-    role: 'Full-stack',
-    stack: 'TypeScript, [add the rest]',
-    outcome: '[A result you can stand behind]',
-    art: 'scanner',
-  },
-  {
-    id: 'kiosk',
-    title: 'Kiosk',
-    tag: 'On-site · Self-serve',
-    summary:
-      'Self-serve screens on the venue floor, for guests who would rather tap than queue.',
-    role: 'Full-stack',
-    stack: 'TypeScript, [add the rest]',
-    outcome: '[A result you can stand behind]',
-    art: 'kiosk',
-  },
-  {
-    id: 'membership',
-    title: 'Cosm Club Membership',
-    tag: 'Platform',
-    summary:
-      'The membership platform, including the self-service pieces members use to manage their own plan.',
-    role: 'Full-stack',
-    stack: 'TypeScript, [add the rest]',
-    outcome: '[A result you can stand behind]',
-    art: 'membership',
-  },
-  {
-    id: 'web',
-    title: 'cosm.com',
-    tag: 'Web',
-    summary: 'The public site where people find a show and buy a seat under the dome.',
-    role: 'Full-stack',
-    stack: 'TypeScript, [add the rest]',
-    outcome: '[A result you can stand behind]',
-    art: 'web',
+    id: 'two',
+    name: '[Project two]',
+    blurb: '[One sentence: what it does and who it is for.]',
+    stack: ['React', 'TypeScript', '[add]'],
+    live: '[https://your-live-link]',
+    repo: '[https://github.com/gjha133/repo]',
   },
 ];
 
-export const approach: ApproachPanel[] = [
-  {
-    id: 'interfaces',
-    title: 'Interfaces',
-    body: 'Screens for staff mid-shift and guests mid-queue. Readable at a glance, usable with one hand.',
-    icon: 'interfaces',
-  },
-  {
-    id: 'services',
-    title: 'Services',
-    body: 'The APIs and data behind tickets, members and orders. Boring on purpose, so the night isn’t.',
-    icon: 'services',
-  },
+export const skills: SkillGroup[] = [
+  { id: 'languages', title: 'Languages', items: ['Rust', 'TypeScript', 'JavaScript', 'C++'] },
+  { id: 'frontend', title: 'Frontend', items: ['React', 'Tailwind CSS', 'GSAP', '[add]'] },
   {
     id: 'systems',
     title: 'Systems',
-    body: 'Rust and C++ for the parts that have to be fast, small, or close to the hardware.',
-    icon: 'systems',
-  },
-  {
-    id: 'shipping',
-    title: 'Shipping',
-    body: 'One monorepo, five products. Shared types, careful releases, no surprises at doors-open.',
-    icon: 'shipping',
+    items: ['System design', 'Distributed systems', 'Low-level design', '[add]'],
   },
 ];
+
+export const isRealLink = (href: string) => !href.includes('[');

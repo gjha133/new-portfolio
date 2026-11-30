@@ -1,8 +1,9 @@
 import { smoothTo } from '../lib/smoothTo';
 
 const links = [
-  { label: 'Work', hash: '#work' },
-  { label: 'Approach', hash: '#approach' },
+  { label: 'Experience', hash: '#experience' },
+  { label: 'Projects', hash: '#projects' },
+  { label: 'Skills', hash: '#skills' },
   { label: 'Contact', hash: '#contact' },
 ] as const;
 
@@ -10,10 +11,10 @@ export default function Header() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-6 border-b border-ink px-4 py-5 md:px-14">
       <a
-        href="#work"
+        href="#experience"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper mono-label"
       >
-        Skip to work
+        Skip to content
       </a>
 
       <a

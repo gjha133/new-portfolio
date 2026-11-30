@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { gsap, useGSAP, MQ, canAnimate, canHover } from '../lib/gsap';
-import { profile } from '../data/content';
+import { profile, isRealLink } from '../data/content';
 
 const COPY_IDLE = 'Click to copy';
 
@@ -125,11 +125,17 @@ export default function Contact() {
         </button>
 
         <nav aria-label="Elsewhere" className="mono-label flex flex-col gap-1">
-          {profile.links.map((l) => (
-            <a key={l.label} href={l.href} className="link-u" target="_blank" rel="noreferrer">
-              {l.label} ↗
-            </a>
-          ))}
+          {profile.links.map((l) =>
+            isRealLink(l.href) ? (
+              <a key={l.label} href={l.href} className="link-u" target="_blank" rel="noreferrer">
+                {l.label} ↗
+              </a>
+            ) : (
+              <span key={l.label} className="py-3 opacity-60">
+                {l.label} ↗ [link]
+              </span>
+            ),
+          )}
         </nav>
       </div>
     </section>

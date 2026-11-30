@@ -4,8 +4,9 @@ import { useReveals } from './lib/useReveals';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
-import Work from './components/Work';
-import Approach from './components/Approach';
+import Experience from './components/Experience';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -24,8 +25,9 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
-        <Work />
-        <Approach />
+        <Experience />
+        <Projects />
+        <Skills />
         <Contact />
       </main>
       <Footer />

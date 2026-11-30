@@ -1,11 +1,11 @@
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP, MQ } from '../lib/gsap';
-import { skills } from '../data/content';
+import { marquee } from '../data/content';
 
 function Group() {
   return (
     <span className="flex items-center gap-12 pr-12">
-      {skills.map((s) => (
+      {marquee.map((s) => (
         <span key={s} className="flex items-center gap-12">
           {s}
           <span className="inline-block size-[22px] bg-accent" />

@@ -139,12 +139,12 @@ export default function Hero() {
           {profile.lead}
         </p>
         <dl className="mono-label m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2">
-          <dt data-intro className="text-mute">Now</dt>
-          <dd data-intro className="m-0">{profile.employer}</dd>
-          <dt data-intro className="text-mute">Stack</dt>
-          <dd data-intro className="m-0">{profile.stack}</dd>
-          <dt data-intro className="text-mute">Mode</dt>
-          <dd data-intro className="m-0">{profile.mode}</dd>
+          {profile.facts.map((f) => (
+            <div key={f.label} className="contents">
+              <dt data-intro className="text-mute">{f.label}</dt>
+              <dd data-intro className="m-0">{f.value}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </section>
