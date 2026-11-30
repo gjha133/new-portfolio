@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/* Design tokens. Change --color-accent here to re-tint the whole site. */
+@theme {
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-paper: #efefec;
+  --color-ink: #121212;
+  --color-mute: #4f4f4b;
+  --color-soft: #a8a8a2;
+  --color-line: #3a3a37;
+  --color-accent: #ff4d1a;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Archivo is a variable font with width (wdth) and weight (wght) axes.
+   These presets are the type voices used across the page. */
+@utility vf-name { font-variation-settings: 'wdth' 72, 'wght' 820; }
+@utility vf-head { font-variation-settings: 'wdth' 68, 'wght' 800; }
+@utility vf-tight { font-variation-settings: 'wdth' 75, 'wght' 750; }
+@utility vf-row { font-variation-settings: 'wdth' 80, 'wght' 650; }
+@utility vf-mail { font-variation-settings: 'wdth' 85, 'wght' 600; }
+@utility vf-lead { font-variation-settings: 'wdth' 92, 'wght' 420; }
+@utility vf-body { font-variation-settings: 'wdth' 95, 'wght' 380; }
+@utility vf-wide { font-variation-settings: 'wdth' 125, 'wght' 200; }
+@utility vf-marquee { font-variation-settings: 'wdth' 125, 'wght' 260; }
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+  [data-theme='dark'] :focus-visible {
+    outline-color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /* Underline that wipes in from the left on hover / focus. */
+  .link-u {
+    position: relative;
+    display: inline-block;
+    padding: 12px 0;
+    text-decoration: none;
+  }
+  .link-u::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .link-u:hover::after,
+  .link-u:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
